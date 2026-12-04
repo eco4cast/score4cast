@@ -12,5 +12,6 @@ summarize_forecast(forecast, extra_groups = NULL)
 \item{extra_groups}{character vector of additional groups to use for grouping summaries}
 }
 \description{
-Compute summaries of a forecast for ensemble and parametric forecasts
+Compute summaries of a forecast for ensemble, parametric and quantile forecasts
+(quantile forecasts as described in \code{\link[=crps_logs_score]{crps_logs_score()}})
 }

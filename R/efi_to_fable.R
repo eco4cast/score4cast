@@ -22,6 +22,8 @@ infer_dist <- function(family, parameter, prediction) {
   
   ## operates on a unique observation (model_id, reference_datetime, site_id, datetime, family, variable)
   fam <- unique(family)
+  # A set of quantiles is not a distributional object (see R/quantile.R).
+  if (identical(fam, "quantile")) return(distributional::dist_missing(1))
   arg <- switch(fam, 
                 sample = list(list(prediction)),
                 as.list(prediction)
@@ -65,7 +67,7 @@ log_score <- function(.dist, .actual, ...) {
          normal = scoringRules::logs_norm(.actual, mean = par$mu, sd = par$sigma),
          lognormal = scoringRules::logs_lnorm(.actual, mean = par$mu, sd = par$sigma),
          bernoulli = scoringRules::logs_binom(.actual,  size = 1, prob = par$prob),
-         beta = scoringRules::logs_beta(y, shape1 = par$shape1, shape1 = par$shape2),
+         beta = scoringRules::logs_beta(.actual, shape1 = par$shape1, shape2 = par$shape2),
          uniform = scoringRules::logs_unif(y, min = par$min, max = par$max),
          gamma = scoringRules::logs_gamma(y, shape = par$shape, rate = par$rate),
          logistic = scoringRules::logs_logis(y, location = par$location, scale = par$scale),
