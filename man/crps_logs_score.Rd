@@ -22,3 +22,11 @@ crps_logs_score(
 Compute the CRPS and LOGS score given a forecast in either ensemble or
 normal distribution. (Support for additional distributions to come.)
 }
+\details{
+A forecast with \code{family = "quantile"} gives one row per quantile level, the
+level (in (0, 1)) in \code{parameter}. Its CRPS is \code{\link[=crps_quantile]{crps_quantile()}}; its log
+score is NA (a set of quantiles has no density). Its summaries come from the
+quantile function that is linear between the submitted levels with normal
+tails: the median and other quantiles are read from it, and the mean and
+standard deviation are its exact moments.
+}

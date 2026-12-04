@@ -22,6 +22,8 @@ infer_dist <- function(family, parameter, prediction) {
   
   ## operates on a unique observation (model_id, reference_datetime, site_id, datetime, family, variable)
   fam <- unique(family)
+  # A set of quantiles is not a distributional object (see R/quantile.R).
+  if (identical(fam, "quantile")) return(distributional::dist_missing(1))
   arg <- switch(fam, 
                 sample = list(list(prediction)),
                 as.list(prediction)
